@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KodeNol — Belajar Coding Dari Nol</title>
+  <meta
+    name="description"
+    content="Website interaktif berbahasa Indonesia untuk belajar coding dari nol: Logika Pemrograman, HTML, CSS, dan JavaScript dengan editor langsung."
+  />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Buka menu pelajaran" title="Menu Pelajaran">
+          <span>☰</span>
+        </button>
+        <a href="#beranda" class="brand" id="brand-link">
+          <span class="brand-logo">&lt;/&gt;</span>
+          <span class="brand-text">
+            <strong>KodeNol</strong>
+            <small>Belajar Coding Dari Nol</small>
+          </span>
+        </a>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Navigasi utama">
+        <button class="nav-pill active" data-view="home">Beranda</button>
+        <button class="nav-pill" data-view="learn">Ruang Belajar</button>
+        <button class="nav-pill" data-view="playground">Playground Bebas</button>
+        <button class="nav-pill" data-view="glossary">Kamus Istilah</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="progress-badge" title="Total poin belajar dan progres pelajaran">
+          <span class="xp-dot">★</span>
+          <span id="header-xp">0 XP</span>
+          <span class="divider">•</span>
+          <span id="header-progress">0/12</span>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Ganti tema gelap/terang" title="Ganti Tema">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- View 1: Home / Landing Page -->
+    <main id="view-home" class="view active">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-tag">Gratis • Bahasa Indonesia • Langsung Praktik</div>
+          <h1>Belajar Coding dari <span class="highlight">Nol Banget</span>, Langkah demi Langkah.</h1>
+          <p class="hero-desc">
+            Belum pernah menulis satu baris kode pun? Tenang! Di KodeNol kamu belajar logika pemrograman,
+            HTML, CSS, dan JavaScript dengan analogi sehari-hari, kuis singkat, dan editor kode interaktif
+            yang langsung bisa dijalankan di browser.
+          </p>
+          <div class="hero-actions">
+            <button id="start-learning-btn" class="btn btn-primary btn-lg">
+              Mulai Belajar Sekarang →
+            </button>
+            <button id="open-playground-btn" class="btn btn-secondary btn-lg">
+              Coba Playground Bebas
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>4 Modul</strong>
+              <span>Logika, HTML, CSS, JS</span>
+            </div>
+            <div class="stat-item">
+              <strong>12 Pelajaran</strong>
+              <span>Disusun bertahap</span>
+            </div>
+            <div class="stat-item">
+              <strong>100% Praktik</strong>
+              <span>Editor &amp; cek otomatis</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-preview" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-card-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="code-filename">halo-dunia.js</span>
+            </div>
+            <pre class="code-sample"><code><span class="c-comment">// Kode pertamamu dimulai dari sini!</span>
+<span class="c-key">let</span> nama = <span class="c-str">"Kamu"</span>;
+<span class="c-key">let</span> semangat = <span class="c-num">100</span>;
+
+<span class="c-fn">console</span>.<span class="c-fn">log</span>(<span class="c-str">"Halo, "</span> + nama + <span class="c-str">"!"</span>);
+<span class="c-fn">console</span>.<span class="c-fn">log</span>(<span class="c-str">"Siap jadi programmer!"</span>);</code></pre>
+            <div class="code-card-output">
+              <div class="output-label">Hasil Output:</div>
+              <div>&gt; Halo, Kamu!</div>
+              <div>&gt; Siap jadi programmer!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="roadmap-section">
+        <div class="section-header">
+          <h2>Peta Jalan Belajar (Roadmap)</h2>
+          <p>Ikuti urutan dari kiri ke kanan, atau klik modul mana saja untuk langsung mulai.</p>
+        </div>
+        <div id="roadmap-grid" class="roadmap-grid"></div>
+      </section>
+
+      <section class="tips-section">
+        <div class="section-header">
+          <h2>Cara Belajar yang Efektif untuk Pemula</h2>
+        </div>
+        <div class="tips-grid">
+          <article class="tip-card">
+            <div class="tip-icon">1</div>
+            <h3>Jangan Takut Error</h3>
+            <p>Pesan error bukan tanda gagal, melainkan petunjuk dari komputer tentang bagian mana yang perlu diperbaiki.</p>
+          </article>
+          <article class="tip-card">
+            <div class="tip-icon">2</div>
+            <h3>Ketik &amp; Ubah Sendiri</h3>
+            <p>Setelah membaca contoh, coba ubah angka atau teksnya di editor untuk melihat apa yang terjadi.</p>
+          </article>
+          <article class="tip-card">
+            <div class="tip-icon">3</div>
+            <h3>Pahami Konsep, Bukan Hafalan</h3>
+            <p>Programmer profesional pun tetap mencari sintaks di dokumentasi. Yang penting kamu paham cara berpikirnya.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 2: Interactive Learning Workspace -->
+    <main id="view-learn" class="view learn-layout">
+      <aside id="sidebar" class="sidebar" aria-label="Daftar Modul dan Pelajaran">
+        <div class="sidebar-header">
+          <div>
+            <h2>Kurikulum</h2>
+            <p id="sidebar-summary">0 dari 12 selesai</p>
+          </div>
+          <button id="close-sidebar" class="icon-btn mobile-only" aria-label="Tutup menu">✕</button>
+        </div>
+        <div class="overall-bar">
+          <div id="overall-bar-fill" class="overall-bar-fill" style="width: 0%"></div>
+        </div>
+        <div id="curriculum-nav" class="curriculum-nav"></div>
+        <div class="sidebar-footer">
+          <button id="reset-progress-btn" class="btn btn-ghost btn-sm">Reset Progres Belajar</button>
+        </div>
+      </aside>
+
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <section class="workspace">
+        <!-- Left Pane: Theory, Examples, Quiz, Mission -->
+        <div class="lesson-pane">
+          <div class="lesson-meta">
+            <span id="lesson-module-badge" class="badge">Modul 1</span>
+            <span id="lesson-status-badge" class="status-pill">Belum Selesai</span>
+          </div>
+          <h1 id="lesson-title">Judul Pelajaran</h1>
+          <p id="lesson-subtitle" class="lesson-subtitle"></p>
+
+          <div id="lesson-body" class="lesson-body"></div>
+
+          <!-- Mini Quiz -->
+          <div id="quiz-box" class="quiz-box hidden">
+            <div class="quiz-header">
+              <span class="quiz-tag">Cek Pemahaman</span>
+              <h3 id="quiz-question"></h3>
+            </div>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+          </div>
+
+          <!-- Practice Mission -->
+          <div class="mission-box">
+            <div class="mission-header">
+              <span>Misi Praktik</span>
+              <span id="mission-xp" class="xp-pill">+25 XP</span>
+            </div>
+            <p id="mission-instruction"></p>
+            <ul id="mission-checklist" class="mission-checklist"></ul>
+          </div>
+
+          <div class="lesson-footer-nav">
+            <button id="prev-lesson-btn" class="btn btn-secondary">← Sebelumnya</button>
+            <button id="next-lesson-btn" class="btn btn-primary">Pelajaran Berikutnya →</button>
+          </div>
+        </div>
+
+        <!-- Right Pane: Live Editor & Output -->
+        <div class="editor-pane">
+          <div class="editor-toolbar">
+            <div class="editor-tabs">
+              <span id="editor-mode-label" class="editor-mode-badge">JavaScript</span>
+              <span class="shortcut-hint">Ctrl + Enter untuk jalankan</span>
+            </div>
+            <div class="editor-actions">
+              <button id="hint-btn" class="btn btn-ghost btn-sm" title="Lihat petunjuk">Petunjuk</button>
+              <button id="solution-btn" class="btn btn-ghost btn-sm" title="Isi editor dengan contoh solusi">Solusi</button>
+              <button id="reset-code-btn" class="btn btn-ghost btn-sm" title="Kembalikan kode awal">Reset</button>
+            </div>
+          </div>
+
+          <div id="hint-banner" class="hint-banner hidden"></div>
+
+          <!-- Single-file or Multi-tab editor -->
+          <div id="lesson-file-tabs" class="file-tabs hidden">
+            <button class="file-tab active" data-lang="html">index.html</button>
+            <button class="file-tab" data-lang="css">style.css</button>
+            <button class="file-tab" data-lang="js">script.js</button>
+          </div>
+
+          <div class="code-editor-wrap">
+            <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+            <textarea
+              id="lesson-code-input"
+              class="code-textarea"
+              spellcheck="false"
+              aria-label="Editor kode pelajaran"
+            ></textarea>
+          </div>
+
+          <div class="run-bar">
+            <button id="run-code-btn" class="btn btn-primary">▶ Jalankan Kode</button>
+            <button id="check-answer-btn" class="btn btn-success">✓ Cek Jawaban</button>
+          </div>
+
+          <div id="check-result" class="check-result hidden"></div>
+
+          <!-- Output Area -->
+          <div class="output-pane">
+            <div class="output-header">
+              <div class="output-tabs">
+                <button id="tab-console" class="out-tab active">Konsol Output</button>
+                <button id="tab-preview" class="out-tab">Pratinjau Web</button>
+              </div>
+              <button id="clear-console-btn" class="btn btn-ghost btn-xs">Bersihkan</button>
+            </div>
+            <div id="console-output" class="console-output">
+              <div class="console-placeholder">Klik "Jalankan Kode" untuk melihat hasilnya di sini...</div>
+            </div>
+            <iframe
+              id="web-preview"
+              class="web-preview hidden"
+              title="Pratinjau halaman web"
+              sandbox="allow-scripts"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 3: Free Playground -->
+    <main id="view-playground" class="view playground-view">
+      <div class="playground-header">
+        <div>
+          <h1>Playground Bebas</h1>
+          <p>Bereksperimen sebebasmu dengan HTML, CSS, dan JavaScript secara bersamaan.</p>
+        </div>
+        <div class="playground-controls">
+          <label for="template-select" class="sr-only">Pilih Template</label>
+          <select id="template-select" class="select-input">
+            <option value="counter">Template: Penghitung Klik</option>
+            <option value="profile">Template: Kartu Profil Keren</option>
+            <option value="calculator">Template: Kalkulator Penjumlahan</option>
+            <option value="blank">Template: Kosong (Mulai Dari Nol)</option>
+          </select>
+          <button id="pg-run-btn" class="btn btn-primary">▶ Jalankan</button>
+        </div>
+      </div>
+
+      <div class="playground-grid">
+        <div class="pg-editors">
+          <div class="pg-box">
+            <div class="pg-box-header">HTML (Kerangka)</div>
+            <textarea id="pg-html" class="pg-textarea" spellcheck="false" aria-label="Editor HTML Playground"></textarea>
+          </div>
+          <div class="pg-box">
+            <div class="pg-box-header">CSS (Gaya &amp; Warna)</div>
+            <textarea id="pg-css" class="pg-textarea" spellcheck="false" aria-label="Editor CSS Playground"></textarea>
+          </div>
+          <div class="pg-box">
+            <div class="pg-box-header">JavaScript (Interaksi)</div>
+            <textarea id="pg-js" class="pg-textarea" spellcheck="false" aria-label="Editor JavaScript Playground"></textarea>
+          </div>
+        </div>
+
+        <div class="pg-output">
+          <div class="pg-preview-wrap">
+            <div class="pg-box-header">Hasil Tampilan Web</div>
+            <iframe id="pg-iframe" class="pg-iframe" title="Pratinjau Playground" sandbox="allow-scripts"></iframe>
+          </div>
+          <div class="pg-console-wrap">
+            <div class="pg-box-header">
+              <span>Konsol JavaScript</span>
+              <button id="pg-clear-console" class="btn btn-ghost btn-xs">Bersihkan</button>
+            </div>
+            <div id="pg-console" class="console-output"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- View 4: Beginner Glossary -->
+    <main id="view-glossary" class="view glossary-view">
+      <div class="glossary-header">
+        <h1>Kamus Istilah Coding untuk Pemula</h1>
+        <p>Bingung dengan istilah teknis? Cari artinya di sini dengan bahasa yang mudah dipahami.</p>
+        <input
+          type="search"
+          id="glossary-search"
+          class="search-input"
+          placeholder="Cari istilah... (contoh: variabel, html, bug, loop)"
+          aria-label="Cari istilah pemrograman"
+        />
+      </div>
+      <div id="glossary-grid" class="glossary-grid"></div>
+    </main>
+  </div>
+
+  <script src="scripts/curriculum.js" defer></script>
+  <script src="scripts/sandbox.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
